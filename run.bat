@@ -1,29 +1,66 @@
 @echo off
-REM Check if Node.js is installed
-where node >nul 2>nul
+REM Run script for ModGenerator (Windows)
+REM This script builds and runs the ModGenerator application
+
+setlocal enabledelayedexpansion
+
+echo.
+echo ========================================
+echo ModGenerator - Mod Generator Tool (C++)
+echo ========================================
+echo.
+
+REM Check if CMake is installed
+where cmake >nul 2>nul
 if %ERRORLEVEL% neq 0 (
-    echo Node.js is not installed. Please install Node.js from https://nodejs.org/
-    pause
-    exit /b
+echo Error: CMake is not installed or not in PATH
+echo Please install CMake from https://cmake.org/download/
+pause
+exit /b 1
 )
 
-REM Run mod_generator.js with Node.js
-pushd JScomponents
-node mod_generator.js
-popd
-REM Move all XML files from JScomponents to Your_mod(N) in main directory
-setlocal enabledelayedexpansion
-set "modfolder=Your_mod"
-set "n=2"
-if exist "!modfolder!" (
-    :findnext
-    if exist "!modfolder!(%n%)" (
-        set /a n+=1
-        goto findnext
-    )
-    set "modfolder=!modfolder!(%n%)"
+REM Create and navigate to build directory
+if not exist "build" (
+echo Creating build directory...
+mkdir build
 )
-mkdir "!modfolder!"
-move JScomponents\*.xml "!modfolder!" >nul 2>nul
-endlocal
+
+cd build
+
+REM Configure the project if not already configured
+if not exist "CMakeCache.txt" (
+echo Configuring project with CMake...
+cmake .. -G "Visual Studio 17 2022" -A x64
+
+if !ERRORLEVEL! neq 0 (
+echo Error: CMake configuration failed
+pause
+exit /b 1
+)
+)
+
+REM Build the project
+echo Building project...
+cmake --build . --config Release
+
+if !ERRORLEVEL! neq 0 (
+echo Error: Build failed
+pause
+exit /b 1
+)
+
+echo.
+echo Build completed successfully!
+echo Running ModGenerator...
+echo.
+
+REM Run the executable
+.\bin\Release\ModGenerator.exe
+
+echo.
+echo Application closed.
+echo.
+
+REM Return to original directory
+cd ..
 pause

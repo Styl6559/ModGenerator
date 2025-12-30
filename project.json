@@ -1,0 +1,116 @@
+{
+"name": "ModGenerator",
+"version": "1.0.0",
+"description": "C++ Mod Generator Tool - Generate XML mod configurations for games",
+"language": "C++",
+"cppStandard": 17,
+"buildSystem": "CMake",
+"minimumCMakeVersion": "3.16",
+"compilers": [
+{
+"name": "Visual Studio 2022",
+"version": "17.0+",
+"required": true,
+"notes": "Use x64 architecture for best compatibility"
+}
+],
+"dependencies": {
+"external": [],
+"system": [
+"C++ Standard Library (C++17)",
+"filesystem library"
+]
+},
+"modules": [
+{
+"name": "Food",
+"file": "Food.cpp",
+"header": "Food.h",
+"description": "Food item generation and auto-cost calculation"
+},
+{
+"name": "Resource",
+"file": "Resource.cpp",
+"header": "Resource.h",
+"description": "Resource item generation"
+},
+{
+"name": "Mod",
+"file": "Mod.cpp",
+"header": "Mod.h",
+"description": "Mod configuration and metadata"
+},
+{
+"name": "Planet",
+"file": "Planet.cpp",
+"header": "Planet.h",
+"description": "Planet definition and color management"
+},
+{
+"name": "System",
+"file": "System.cpp",
+"header": "System.h",
+"description": "Star system and orbital configuration"
+},
+{
+"name": "PlanetInterior",
+"file": "PlanetInterior.cpp",
+"header": "PlanetInterior.h",
+"description": "Planet parallax layers and atmosphere"
+}
+],
+"utilities": [
+{
+"name": "FileUtils",
+"header": "FileUtils.h",
+"description": "File I/O operations",
+"methods": [
+"writeFile",
+"readFile",
+"fileExists",
+"getUniqueFilename",
+"findSection",
+"insertContent"
+]
+},
+{
+"name": "InputHandler",
+"header": "InputHandler.h",
+"description": "Console input/output management",
+"methods": [
+"ask",
+"askYesNo",
+"displayMenu",
+"clearScreen",
+"displayHeader",
+"displaySuccess",
+"displayError",
+"displayWarning"
+]
+}
+],
+"buildSteps": [
+"mkdir build",
+"cd build",
+"cmake .. -G \"Visual Studio 17 2022\" -A x64",
+"cmake --build . --config Release"
+],
+"outputPath": "build/bin/Release/ModGenerator.exe",
+"features": [
+"Food item generation with auto-cost calculation",
+"Resource item configuration",
+"Mod metadata and dependency management",
+"Planet definition with multiple types",
+"Star system orbital configuration",
+"XML file generation and management",
+"Language file (lang.xml) support",
+"Interactive command-line interface",
+"File uniqueness handling (auto-increment)"
+],
+"platforms": [
+"Windows 10+",
+"Visual Studio 2022"
+],
+"author": "Converted from JavaScript to C++",
+"license": "As-is"
+}
